@@ -12,6 +12,41 @@
   <% } %>
 </article>
 
+<hr>
+
+<h3>Comments</h3>
+
+<% if (comments.length === 0) { %>
+  <p>No comments yet.</p>
+<% } %>
+
+<% comments.forEach(c => { %>
+  <div class="comment">
+    <p>
+      <strong><%= c.username %></strong> <small>(<%= c.created_at %>)</small><br>
+      <%# insecure: stored XSS - the dash tag outputs the comment as raw HTML, so scripts in it will run %>
+      <%- c.body %>
+    </p>
+    <% if (user && (user.id === c.user_id || user.role === 'lecturer')) { %>
+      <form method="POST" action="/comments/<%= c.id %>/delete">
+        <button type="submit">Delete</button>
+      </form>
+    <% } %>
+  </div>
+<% }) %>
+
+<% if (user) { %>
+  <form method="POST" action="/posts/<%= post.id %>/comments">
+    <p>
+      <label for="body">Add a comment</label><br>
+      <textarea id="body" name="body" rows="4" cols="50" required></textarea>
+    </p>
+    <button type="submit">Post comment</button>
+  </form>
+<% } else { %>
+  <p><a href="/login">Log in</a> to comment.</p>
+<% } %>
+
 <p><a href="/">Back to all posts</a></p>
 
 <%- include('partials/footer') %>

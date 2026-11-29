@@ -5,6 +5,7 @@ const db = require("./database");
 
 const authRoutes = require("./routes/auth")
 const postRoutes = require("./routes/posts");
+const apiRoutes = require("./routes/api");
 
 const app = express();
 
@@ -29,7 +30,8 @@ app.use((req, res, next) => {
 
 // Routes
 app.use(authRoutes);
-app.use(postRoutes); // home page and posts
+app.use(postRoutes); // home page, posts, comments and search
+app.use(apiRoutes);
 
 const PORT = process.env.PORT || 3000;
 

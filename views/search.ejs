@@ -1,0 +1,25 @@
+<%- include('partials/header') %>
+
+<form method="GET" action="/search">
+  <input type="text" name="q" placeholder="Search posts">
+  <button type="submit">Search</button>
+</form>
+
+<%# insecure: reflected XSS - the dash tag outputs the search term as raw HTML %>
+<h2>Results for: <%- q %></h2>
+
+<% if (results.length === 0) { %>
+  <p>No posts found.</p>
+<% } %>
+
+<% results.forEach(post => { %>
+  <article>
+    <h3><a href="/posts/<%= post.id %>"><%= post.title %></a></h3>
+    <p><small>By <%= post.username %> on <%= post.created_at %></small></p>
+    <p><%= post.body %></p>
+  </article>
+<% }) %>
+
+<p><a href="/">Back to all posts</a></p>
+
+<%- include('partials/footer') %>

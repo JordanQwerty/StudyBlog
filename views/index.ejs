@@ -1,6 +1,14 @@
 <%- include('partials/header') %>
 
+<!-- Highlight message, filled in from the URL by public/app.js (DOM-based XSS) -->
+<div id="highlight"></div>
+
 <h2>Secure Application Programming</h2>
+
+<form method="GET" action="/search">
+  <input type="text" name="q" placeholder="Search posts">
+  <button type="submit">Search</button>
+</form>
 
 <% if (user && user.role === 'lecturer') { %>
   <p><a href="/posts/new">+ New post</a></p>
