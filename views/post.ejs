@@ -1,0 +1,17 @@
+<%- include('partials/header') %>
+
+<article>
+  <h2><%= post.title %></h2>
+  <p><small>By <%= post.username %> on <%= post.created_at %></small></p>
+  <p><%= post.body %></p>
+
+  <% if (user && user.role === 'lecturer') { %>
+    <form method="POST" action="/posts/<%= post.id %>/delete">
+      <button type="submit">Delete post</button>
+    </form>
+  <% } %>
+</article>
+
+<p><a href="/">Back to all posts</a></p>
+
+<%- include('partials/footer') %>

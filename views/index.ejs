@@ -2,10 +2,19 @@
 
 <h2>Secure Application Programming</h2>
 
-<% if (user) { %>
-  <p>Welcome back, <%= user.username %>.</p>
-<% } else { %>
-  <p>Please <a href="/login">log in</a> to comment on posts.</p>
+<% if (user && user.role === 'lecturer') { %>
+  <p><a href="/posts/new">+ New post</a></p>
 <% } %>
+
+<% if (posts.length === 0) { %>
+  <p>No posts yet.</p>
+<% } %>
+
+<% posts.forEach(post => { %>
+  <article>
+    <h3><a href="/posts/<%= post.id %>"><%= post.title %></a></h3>
+    <p><small>By <%= post.username %> on <%= post.created_at %></small></p>
+  </article>
+<% }) %>
 
 <%- include('partials/footer') %>

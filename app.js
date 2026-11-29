@@ -4,6 +4,7 @@ const session = require('express-session')
 const db = require("./database");
 
 const authRoutes = require("./routes/auth")
+const postRoutes = require("./routes/posts");
 
 const app = express();
 
@@ -28,9 +29,7 @@ app.use((req, res, next) => {
 
 // Routes
 app.use(authRoutes);
-app.get('/', (req, res) => {
-  res.render('index');
-});
+app.use(postRoutes); // home page and posts
 
 const PORT = process.env.PORT || 3000;
 

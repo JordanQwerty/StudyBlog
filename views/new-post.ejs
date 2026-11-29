@@ -1,0 +1,23 @@
+<%- include('partials/header') %>
+
+<h2>New post</h2>
+
+<% if (error) { %>
+  <p style="color: red;"><%= error %></p>
+<% } %>
+
+<form method="POST" action="/posts">
+  <p>
+    <label for="title">Title</label><br>
+    <input type="text" id="title" name="title" size="60" required>
+  </p>
+  <p>
+    <label for="body">Body</label><br>
+    <textarea id="body" name="body" rows="8" cols="60" required></textarea>
+  </p>
+  <button type="submit">Publish</button>
+</form>
+
+<p><a href="/">Cancel</a></p>
+
+<%- include('partials/footer') %>

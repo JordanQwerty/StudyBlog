@@ -75,6 +75,31 @@ db.serialize(() => {
      VALUES (?, ?, ?, 'lecturer')`,
     ['lecturer', 'lecturer@studyblog.local', 'admin123']
   );
+
+  // seeding sample posts by the lecturer (only when the posts table is empty)
+  db.get('SELECT COUNT(*) AS count FROM posts', (err, row) => {
+    if (err || row.count > 0) return;
+
+    const samplePosts = [
+      ['Welcome to Secure Application Programming',
+        'This blog is where we will share notes and discussion for the module. Comment below with any questions.'],
+      ['Week 1: SQL Injection',
+        'SQL injection happens when user input is joined into a SQL query.'],
+      ['Week 2: Cross-Site Scripting (XSS)',
+        'XSS lets an attacker run their own JavaScript in another user\'s browser.']
+    ];
+
+    // serialize() keeps the inserts in order, so the posts get ids 1, 2, 3
+    db.serialize(() => {
+      samplePosts.forEach(([title, body]) => {
+        db.run(
+          `INSERT INTO posts (user_id, title, body)
+           SELECT id, ?, ? FROM users WHERE username = 'lecturer'`,
+          [title, body]
+        );
+      });
+    });
+  });
 });
 
 module.exports = db;
