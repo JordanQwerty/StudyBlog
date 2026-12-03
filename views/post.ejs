@@ -24,8 +24,8 @@
   <div class="comment">
     <p>
       <strong><%= c.username %></strong> <small>(<%= c.created_at %>)</small><br>
-      <%# insecure: stored XSS - the dash tag outputs the comment as raw HTML, so scripts in it will run %>
-      <%- c.body %>
+      <%# secure: the escaping output tag renders the comment as plain text, so scripts do not run %>
+      <%= c.body %>
     </p>
     <% if (user && (user.id === c.user_id || user.role === 'lecturer')) { %>
       <form method="POST" action="/comments/<%= c.id %>/delete">

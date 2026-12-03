@@ -10,6 +10,6 @@ document.addEventListener('DOMContentLoaded', () => {
   // Text after the # in the URL. This never gets sent to the server.
   const message = decodeURIComponent(location.hash.slice(1));
 
-  // insecure: DOM-based XSS - innerHTML treats the URL text as HTML, so markup in it runs.
-  highlight.innerHTML = '<p><strong>Highlight:</strong> ' + message + '</p>';
+  // secure: textContent always renders the URL text as plain text, never as HTML
+  highlight.textContent = 'Highlight: ' + message;
 });

@@ -1,17 +1,23 @@
-// API routes
-// insecure branch - sensitive data exposure
-
 const express = require('express');
 const db = require('../database');
+const { logEvent } = require('../logger');
 
 const router = express.Router();
 
-// insecure: sensitive data exposure - no login or role check, anyone can call it,
-// and SELECT * returns every column, including emails and plain-text passwords
+// secure: the users API now requires a logged-in lecturer, and returns only
+// safe fields never the password hash or anything sensitive.
 router.get('/api/users', (req, res) => {
-  db.all('SELECT * FROM users', [], (err, users) => {
-    // insecure: database error details sent back to the user
-    if (err) return res.status(500).send(`<pre>${err.stack}</pre>`);
+  if (!req.session.user || req.session.user.role !== 'lecturer') {
+    logEvent(req, 'ACCESS_DENIED', req.session.user ? req.session.user.id : null, 'GET /api/users');
+    return res.status(403).json({ error: 'Forbidden' });
+  }
+
+  // secure: explicit column list, no password_hash
+  db.all('SELECT id, username, role, created_at FROM users', [], (err, users) => {
+    if (err) {
+      logEvent(req, 'SERVER_ERROR', req.session.user.id, `api/users: ${err.message}`);
+      return res.status(500).json({ error: 'Something went wrong.' });
+    }
     res.json(users);
   });
 });

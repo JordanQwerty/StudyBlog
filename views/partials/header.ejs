@@ -11,6 +11,7 @@
     <nav>
       <% if (user) { %>
         <span>Logged in as <%= user.username %> (<%= user.role %>)</span>
+        <% if (user.role === 'lecturer') { %> | <a href="/admin/logs">Logs</a><% } %>
         | <a href="/logout">Log out</a>
       <% } else { %>
         <a href="/login">Log in</a> | <a href="/register">Register</a>

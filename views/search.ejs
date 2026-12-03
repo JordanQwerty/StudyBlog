@@ -5,8 +5,8 @@
   <button type="submit">Search</button>
 </form>
 
-<%# insecure: reflected XSS - the dash tag outputs the search term as raw HTML %>
-<h2>Results for: <%- q %></h2>
+<%# secure: the escaping tag renders the search term as plain text %>
+<h2>Results for: <%= q %></h2>
 
 <% if (results.length === 0) { %>
   <p>No posts found.</p>

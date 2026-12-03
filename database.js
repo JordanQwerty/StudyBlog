@@ -4,6 +4,7 @@
 
 const sqlite3 = require('sqlite3').verbose();
 const path = require('path');
+const bcrypt = require('bcryptjs');
 
 const DB_PATH = path.join(__dirname, 'studyblog.db');
 
@@ -69,11 +70,13 @@ db.serialize(() => {
     )
   `);
 
-  // seeding lecturer account
+  // secure: seed the lecturer with a bcrypt-hashed password read from .env
+  const lecturerPassword = process.env.LECTURER_PASSWORD || 'ChangeMe_InEnv_123';
+  const lecturerHash = bcrypt.hashSync(lecturerPassword, 12);
   db.run(
     `INSERT OR IGNORE INTO users (username, email, password_hash, role)
      VALUES (?, ?, ?, 'lecturer')`,
-    ['lecturer', 'lecturer@studyblog.local', 'admin123']
+    ['lecturer', 'lecturer@studyblog.local', lecturerHash]
   );
 
   // seeding sample posts by the lecturer (only when the posts table is empty)
